@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Pipeline I/O
+outputs/
+tmp/
+*.wav
+*.flac
+*.ogg
+
+# Sample inputs (keep folder, ignore media)
+samples/*.mp3
+samples/*.txt
+!samples/.gitkeep
+
+# IDE/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

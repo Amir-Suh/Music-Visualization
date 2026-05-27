@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "music-viz-pipeline"
+version = "0.1.0"
+description = "Phase 1: pitch-contour lyric visualizer pipeline (vocal isolation, forced alignment, pitch detection, SVG render)."
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "Music-Viz contributors" }]
+
+dependencies = [
+  "torch>=2.0,<3.0",
+  "torchaudio>=2.0,<3.0",
+  "demucs>=4.0.1",
+  "torchcrepe>=0.0.22",
+  "whisperx>=3.1.1",
+  "pyphen>=0.14",
+  "matplotlib>=3.7",
+  "numpy>=1.24,<2.0",
+  "soundfile>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "ruff>=0.5",
+]
+
+[project.scripts]
+music-viz = "pipeline.main:main"
+
+[tool.setuptools.packages.find]
+include = ["pipeline*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
