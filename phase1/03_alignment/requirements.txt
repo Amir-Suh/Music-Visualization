@@ -1,0 +1,17 @@
+# Component C — lyric -> syllable alignment (WhisperX + pyphen)
+# Verified June 2026.
+#
+# WhisperX pins torch~=2.8.0, torchvision~=0.23.0 and numpy>=2.1 (Python 3.10-3.13).
+# Install the pinned torch trio FIRST so the GPU build (which satisfies those pins) is
+# used and isn't replaced by a CPU build during resolution, THEN this file:
+#
+#   pip install torch==2.8.* torchaudio==2.8.* torchvision==0.23.* --index-url https://download.pytorch.org/whl/cu126
+#   pip install -r requirements.txt
+#
+# cuDNN gotcha: WhisperX's ctranslate2 CUDA backend needs matching cuDNN on PATH.
+# If you hit a cudnn load error, install NVIDIA cuDNN for CUDA 12, or run align.py
+# with --device cpu (alignment is light enough for CPU). run_phase1.ps1 does both
+# install steps for you.
+
+whisperx==3.8.6
+pyphen>=0.15

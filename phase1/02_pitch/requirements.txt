@@ -1,0 +1,18 @@
+# Component B — pitch detection (torchcrepe, with librosa.pyin baseline)
+# Verified June 2026.
+#
+# IMPORTANT: install CUDA torch FIRST, THEN this file (see Component A header for why):
+#
+#   pip install torch==2.8.* torchaudio==2.8.* torchvision==0.23.* --index-url https://download.pytorch.org/whl/cu126
+#   pip install -r requirements.txt
+#
+# torchcrepe leaves torch unpinned, so any CUDA torch 2.x works (torchvision isn't needed
+# here, but the trio is installed uniformly across components). run_phase1.ps1 does both
+# steps automatically.
+
+torchcrepe==0.0.24
+librosa==0.11.0
+soundfile>=0.12
+scipy
+numpy>=2
+matplotlib>=3.9

@@ -1,0 +1,17 @@
+# Per-component virtual environments
+*/.venv/
+.venv/
+
+# Generated artifacts — one folder per song under data/out/ (keep folders via .gitkeep)
+data/out/*
+data/input/*
+!data/**/.gitkeep
+!data/input/PUT_FILES_HERE.md
+
+# Python noise
+__pycache__/
+*.pyc
+
+# Model caches downloaded at runtime
+*.onnx
+*.pth

@@ -1,0 +1,18 @@
+# Component A — vocal separation (audio-separator)
+# Verified June 2026.
+#
+# IMPORTANT: install the pinned torch TRIO FIRST so the GPU build is used and survives,
+# THEN this file. torchvision is pinned because audio-separator (via onnx2torch) pulls
+# torchvision, and an unpinned one drags in a newer CPU-only torch that overwrites the
+# CUDA build. torch 2.8 <-> torchaudio 2.8 <-> torchvision 0.23.
+#
+#   pip install torch==2.8.* torchaudio==2.8.* torchvision==0.23.* --index-url https://download.pytorch.org/whl/cu126
+#   pip install -r requirements.txt
+#
+# Newer NVIDIA driver (>=570)? Swap cu126 for cu128. CPU-only? drop the index-url and
+# the [gpu] extra below.  run_phase1.ps1 does both steps for you.
+
+audio-separator[gpu]==0.44.2
+soundfile>=0.12
+librosa==0.11.0
+numpy>=2
